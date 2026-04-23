@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySync — Stay Aligned</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-wrapper">
+
+<!-- Mobile toggle -->
+<button class="menu-toggle" id="menuToggle">☰</button>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-icon">📚</div>
+    <div>
+      <div class="logo-text">Study<span>Sync</span></div>
+      <div style="font-size:10px;color:var(--text3)">Stay Aligned</div>
+    </div>
+  </div>
+  <div class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span> Dashboard</div>
+  <div class="nav-item" data-page="timer"><span class="nav-icon">⏱</span> Timer</div>
+  <div class="nav-item" data-page="tasks"><span class="nav-icon">✅</span> Tasks</div>
+  <div class="nav-item" data-page="weekly"><span class="nav-icon">🎯</span> Weekly Target</div>
+  <div class="nav-item" data-page="progress"><span class="nav-icon">📊</span> Progress</div>
+  <div class="nav-item" data-page="planner"><span class="nav-icon">📝</span> Planner</div>
+  <div class="sidebar-footer">
+    <div class="streak-badge"><span class="fire">🔥</span><span id="sideStreak">0</span> day streak</div>
+    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Good <span id="greeting">day</span>, Aayush! 👋</div>
+        <div class="page-sub" id="dashDate">Loading...</div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-bottom:20px">
+      <div class="stat-card blue">
+        <div class="stat-num blue" id="dashTodayHours">0h 0m</div>
+        <div class="stat-label">Study time today</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-num red" id="dashSessions">0</div>
+        <div class="stat-label">Sessions completed</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-num green" id="dashTasks">0</div>
+        <div class="stat-label">Tasks completed</div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-bottom:20px">
+      <div class="card">
+        <div class="card-title">Weekly Progress</div>
+        <div class="weekly-stat-row">
+          <span>Completed</span>
+          <strong id="dashWeekDone">0h</strong>
+        </div>
+        <div class="weekly-progress-bar"><div class="weekly-progress-fill" id="dashWeekBar" style="width:0%"></div></div>
+        <div class="weekly-stat-row">
+          <span>Target</span>
+          <strong id="dashWeekTarget">40h</strong>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Study Streak 🔥</div>
+        <div class="stat-num yellow" id="dashStreak">0</div>
+        <div class="stat-label">consecutive days</div>
+        <div style="margin-top:12px;font-size:12px;color:var(--text3)">Keep going! Don't break the chain.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Today's Tasks</div>
+      <div id="dashTaskPreview">
+        <div class="empty-state"><div class="em-icon">📋</div>No tasks yet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMER -->
+  <div class="page" id="page-timer">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Study <span>Timer</span></div>
+        <div class="page-sub">Stay focused, stay productive</div>
+      </div>
+    </div>
+    <div class="timer-section">
+      <div class="timer-modes">
+        <button class="mode-btn active" data-mode="pomodoro">🍅 Pomodoro</button>
+        <button class="mode-btn" data-mode="custom">⚙ Custom</button>
+        <button class="mode-btn" data-mode="stopwatch">⏱ Stopwatch</button>
+      </div>
+
+      <!-- Pomodoro / Custom -->
+      <div id="timerView">
+        <div class="timer-display-wrap">
+          <div class="timer-ring" id="timerRing">
+            <svg viewBox="0 0 240 240">
+              <circle class="track" cx="120" cy="120" r="106"/>
+              <circle class="progress" id="timerProgress" cx="120" cy="120" r="106"
+                stroke-dasharray="666" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-inner">
+              <div id="timerDisplay">25:00</div>
+              <div class="timer-mode-label" id="timerModeLabel">STUDY</div>
+              <div class="timer-session-count" id="timerSessionCount">Session #1</div>
+            </div>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button class="t-btn" id="resetBtn" title="Reset">↺</button>
+          <button class="t-btn primary" id="startPauseBtn">▶</button>
+          <button class="t-btn" id="skipBtn" title="Skip">⏭</button>
+        </div>
+        <div id="customTimerPanel" style="display:none">
+          <div class="custom-timer-row">
+            <label>Study (min)</label>
+            <input type="number" id="customStudy" value="25" min="1" max="120">
+            <label style="margin-left:12px">Break (min)</label>
+            <input type="number" id="customBreak" value="5" min="1" max="60">
+            <button class="btn accent" onclick="applyCustomTimer()" style="margin-left:8px">Apply</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stopwatch -->
+      <div id="stopwatchView" style="display:none">
+        <div id="stopwatchDisplay">00:00:00</div>
+        <div class="timer-controls">
+          <button class="t-btn" id="swReset" title="Reset">↺</button>
+          <button class="t-btn primary" id="swStartPause">▶</button>
+          <button class="t-btn" id="swLap" title="Lap">⚑</button>
+        </div>
+        <div id="lapList" style="margin-top:16px"></div>
+      </div>
+
+      <div class="card" style="margin-top:24px">
+        <div class="card-title">Recent Sessions</div>
+        <div id="sessionLog"><div class="empty-state"><div class="em-icon">⏰</div>No sessions yet. Start studying!</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASKS -->
+  <div class="page" id="page-tasks">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Task <span>Manager</span></div>
+        <div class="page-sub">Track every study goal</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="task-controls">
+        <div class="task-input-wrap">
+          <input class="t-input" id="taskNameInput" placeholder="Add a new task... (press Enter)">
+        </div>
+        <select class="t-select" id="taskCategory">
+          <option value="study">📚 Study</option>
+          <option value="coding">💻 Coding</option>
+          <option value="revision">🔁 Revision</option>
+          <option value="personal">🌱 Personal</option>
+        </select>
+        <select class="t-select" id="taskPriority">
+          <option value="high">🔴 High</option>
+          <option value="medium">🟡 Medium</option>
+          <option value="low">🟢 Low</option>
+        </select>
+        <button class="add-btn" onclick="addTask()">+ Add Task</button>
+      </div>
+      <div class="task-filters">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="pending">Pending</button>
+        <button class="filter-chip" data-filter="done">Completed</button>
+        <button class="filter-chip" data-filter="study">Study</button>
+        <button class="filter-chip" data-filter="coding">Coding</button>
+        <button class="filter-chip" data-filter="revision">Revision</button>
+        <button class="filter-chip" data-filter="high">High Priority</button>
+      </div>
+    </div>
+    <div id="taskListContainer"></div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="card-title">Completed Task History</div>
+      <div id="taskHistoryContainer">
+        <div class="empty-state"><div class="em-icon">✨</div>Complete tasks to see history</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY TARGET -->
+  <div class="page" id="page-weekly">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Weekly <span>Target</span></div>
+        <div class="page-sub">Set and track your weekly study goal</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-title">Set Weekly Target</div>
+      <div class="weekly-setup">
+        <div class="field">
+          <label>Target Hours / Week</label>
+          <input type="number" id="weeklyTargetInput" value="40" min="1" max="168">
+        </div>
+        <button class="btn accent" onclick="saveWeeklyTarget()">Save Target</button>
+      </div>
+      <div style="margin-top:16px">
+        <div class="weekly-stat-row">
+          <span>This week's study time</span>
+          <strong id="weeklyDone">0h 0m</strong>
+        </div>
+        <div class="weekly-progress-bar" style="margin:10px 0">
+          <div class="weekly-progress-fill" id="weeklyBarFill" style="width:0%"></div>
+        </div>
+        <div class="weekly-stat-row">
+          <span id="weeklyPercText">0% completed</span>
+          <span id="weeklyRemain">40h remaining</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Daily Breakdown (This Week)</div>
+      <div class="day-bars" id="dayBars"></div>
+      <div style="display:flex;gap:8px;margin-top:8px" id="dayLabels"></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="page" id="page-progress">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Progress <span>Report</span></div>
+        <div class="page-sub">Your productivity analytics</div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-bottom:20px">
+      <div class="card"><div class="card-title">Total Study Time</div><div class="stat-num blue" id="progTotalTime">0h 0m</div></div>
+      <div class="card"><div class="card-title">Total Sessions</div><div class="stat-num red" id="progTotalSessions">0</div></div>
+      <div class="card"><div class="card-title">Tasks Completed</div><div class="stat-num green" id="progTotalTasks">0</div></div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-title">Study Activity (Last 28 days)</div>
+      <div class="heatmap" id="heatmap"></div>
+      <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:10px;align-items:center">
+        <span style="font-size:11px;color:var(--text3)">Less</span>
+        <div style="width:12px;height:12px;border-radius:3px;background:var(--surface2)"></div>
+        <div style="width:12px;height:12px;border-radius:3px;background:rgba(124,109,250,0.2)"></div>
+        <div style="width:12px;height:12px;border-radius:3px;background:rgba(124,109,250,0.5)"></div>
+        <div style="width:12px;height:12px;border-radius:3px;background:var(--accent)"></div>
+        <span style="font-size:11px;color:var(--text3)">More</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Category Breakdown</div>
+      <div id="categoryBreakdown" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <!-- PLANNER -->
+  <div class="page" id="page-planner">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Study <span>Planner</span></div>
+        <div class="page-sub">Notion-style planning space</div>
+      </div>
+    </div>
+    <div class="planner-tabs">
+      <button class="plan-tab active" data-ptab="daily">📅 Daily Plan</button>
+      <button class="plan-tab" data-ptab="weekly">📆 Weekly Plan</button>
+      <button class="plan-tab" data-ptab="goals">🎯 Long-term Goals</button>
+      <button class="plan-tab" data-ptab="notes">📝 Notes</button>
+    </div>
+
+    <div class="planner-content active" id="ptab-daily">
+      <div class="card">
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <input class="t-input" id="dailyPlanInput" placeholder="Add to today's plan...">
+          <button class="add-btn" onclick="addPlanItem('daily')">+ Add</button>
+        </div>
+        <div id="dailyPlanList"></div>
+      </div>
+    </div>
+
+    <div class="planner-content" id="ptab-weekly">
+      <div class="card">
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <input class="t-input" id="weeklyPlanInput" placeholder="Add to weekly plan...">
+          <button class="add-btn" onclick="addPlanItem('weekly')">+ Add</button>
+        </div>
+        <div id="weeklyPlanList"></div>
+      </div>
+    </div>
+
+    <div class="planner-content" id="ptab-goals">
+      <div class="card">
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <input class="t-input" id="goalInput" placeholder="Add a long-term goal...">
+          <button class="add-btn" onclick="addPlanItem('goals')">+ Add</button>
+        </div>
+        <div id="goalsList"></div>
+      </div>
+    </div>
+
+    <div class="planner-content" id="ptab-notes">
+      <div class="card">
+        <div class="card-title">Quick Notes</div>
+        <textarea class="note-area" id="notesArea" placeholder="Write anything here — ideas, formulas, to-dos..."></textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px">
+          <button class="btn accent" onclick="saveNotes()">💾 Save Notes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
