@@ -91,8 +91,8 @@ StudySync/
 2. Open `index.html` in your browser
 
 ```bash
-git clone https://github.com/your-username/studysync.git
-cd studysync
+git clone https://github.com/aayushkansal79/StudySync.git
+cd StudySync
 open index.html
 ```
 
